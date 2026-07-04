@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* lebanon Restaurant Design System - Lebanese Street Food Vibes */
+
+@layer base {
+  :root {
+    /* Core brand colors from menu images */
+    --background: 40 33% 98%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    /* Bold lebanon Red */
+    --primary: 4 80% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Warm Orange Accent */
+    --secondary: 20 95% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Cream backgrounds */
+    --muted: 40 30% 95%;
+    --muted-foreground: 0 0% 40%;
+
+    /* Yellow highlight */
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 4 80% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --gradient-hero: linear-gradient(135deg, hsl(4, 80%, 50%) 0%, hsl(20, 95%, 55%) 100%);
+    --gradient-offer: linear-gradient(135deg, hsl(20, 95%, 55%) 0%, hsl(45, 100%, 50%) 100%);
+    --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.1);
+    --shadow-card-hover: 0 8px 30px -4px hsl(4 80% 50% / 0.2);
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 40 33% 98%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 40 33% 98%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 40 33% 98%;
+
+    --primary: 4 80% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 20 95% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 40 20% 70%;
+
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 4 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-cairo antialiased;
+  }
+
+  /* RTL Support */
+  [dir="rtl"] {
+    text-align: right;
+  }
+}
+
+@layer components {
+  .menu-card {
+    @apply bg-card rounded-xl p-4 transition-all duration-300;
+    box-shadow: var(--shadow-card);
+  }
+
+  .menu-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-4px);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-offer {
+    background: var(--gradient-offer);
+  }
+
+  .category-chip {
+    @apply px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200;
+  }
+
+  .category-chip-active {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .category-chip-inactive {
+    @apply bg-muted text-muted-foreground hover:bg-primary/10;
+  }
+
+  .offer-badge {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold;
+    background: var(--gradient-offer);
+    color: white;
+  }
+
+  .featured-badge {
+    @apply absolute top-2 right-2 px-2 py-1 rounded-md text-xs font-bold bg-accent text-accent-foreground;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
